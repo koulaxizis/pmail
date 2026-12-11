@@ -1,0 +1,117 @@
+# Weekly check of the live site pmail.gr, without any AI model.
+# Checks HTTPS, the 404 page, TLS certificate expiry (pmail.gr and www.pmail.gr),
+# the outbound links of both language versions, and the GitHub Pages build.
+# On failure it opens (or comments on) one issue labelled "site-check";
+# when everything passes again it closes that issue. Nothing else is changed.
+name: Site check
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays 06:41 UTC (08:41 Athens in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pages: read
+
+concurrency:
+  group: site-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Run checks
+        id: checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          HOST="pmail.gr"
+          WWW="www.pmail.gr"
+          MIN_DAYS=21
+          UA="pmail-site-check/1.0 (+https://github.com/${REPO})"
+          FAIL=0
+          REPORT=report.md
+          : > "$REPORT"
+          ok()  { echo "- ✅ $*" >> "$REPORT"; }
+          bad() { echo "- ❌ $*" >> "$REPORT"; FAIL=1; }
+          code() { curl -s -o /dev/null -L --max-time 30 -A "$UA" -w '%{http_code}' "$1" || true; }
+
+          echo "### Pages" >> "$REPORT"
+          for path in / /el/; do
+            c=$(code "https://$HOST$path")
+            [ "$c" = "200" ] && ok "https://$HOST$path → $c" || bad "https://$HOST$path → $c (expected 200)"
+          done
+          c=$(curl -s -o /dev/null --max-time 30 -A "$UA" -w '%{http_code}' "https://$HOST/does-not-exist-site-check" || true)
+          [ "$c" = "404" ] && ok "404 page → $c" || bad "https://$HOST/does-not-exist-site-check → $c (expected 404)"
+          c=$(curl -s -o /dev/null --max-time 30 -A "$UA" -w '%{http_code}' "http://$HOST/" || true)
+          case "$c" in 301|302|308) ok "http://$HOST/ redirects to HTTPS ($c)";; *) bad "http://$HOST/ → $c (expected a redirect to HTTPS)";; esac
+
+          echo "" >> "$REPORT"; echo "### TLS" >> "$REPORT"
+          for h in "$HOST" "$WWW"; do
+            if ! curl -s -o /dev/null --max-time 30 "https://$h/"; then
+              bad "$h: TLS handshake or certificate name check failed"
+              continue
+            fi
+            end=$(echo | openssl s_client -servername "$h" -connect "$h:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            if [ -z "$end" ]; then bad "$h: could not read the certificate"; continue; fi
+            days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+            [ "$days" -ge "$MIN_DAYS" ] && ok "$h: certificate valid for $days more days" || bad "$h: certificate expires in $days days ($end)"
+          done
+
+          echo "" >> "$REPORT"; echo "### Links" >> "$REPORT"
+          links=$( { curl -s -L --max-time 30 -A "$UA" "https://$HOST/"; curl -s -L --max-time 30 -A "$UA" "https://$HOST/el/"; } \
+            | grep -oE 'href="https://[^"]+"' | sed -E 's/^href="//; s/"$//' \
+            | grep -vE '^https://fonts\.(googleapis|gstatic)\.com' | sort -u || true )
+          [ -z "$links" ] && bad "no links found on the live pages"
+          for u in $links; do
+            c=$(code "$u")
+            case "$c" in
+              2*|3*) ok "$u → $c";;
+              403|429) ok "$u → $c (reachable; the site refuses automated clients)";;
+              *) bad "$u → $c";;
+            esac
+          done
+
+          echo "" >> "$REPORT"; echo "### GitHub Pages" >> "$REPORT"
+          st=$(gh api "repos/$REPO/pages/builds/latest" --jq '.status' 2>/dev/null) || st=unknown
+          case "$st" in
+            built) ok "latest Pages build: built";;
+            unknown) ok "latest Pages build: not readable with this token (skipped)";;
+            *) bad "latest Pages build: $st";;
+          esac
+
+          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          echo "fail=$FAIL" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the site-check issue
+        if: steps.checks.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create site-check --repo "$REPO" --color d93f0b --description "Automatic weekly site check" 2>/dev/null || true
+          body="$(printf 'Site check failed on %s.\n\n%s\n\nRun: %s\n' "$(date -u +%F)" "$(cat report.md)" "$RUN_URL")"
+          num=$(gh issue list --repo "$REPO" --label site-check --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$REPO" --body "$body"
+          else
+            gh issue create --repo "$REPO" --label site-check --title "Site check failed" --body "$body"
+          fi
+          exit 1
+
+      - name: Close the site-check issue when all is well
+        if: steps.checks.outputs.fail == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for num in $(gh issue list --repo "$REPO" --label site-check --state open --json number --jq '.[].number'); do
+            gh issue close "$num" --repo "$REPO" --comment "All site checks passed on $(date -u +%F)."
+          done
