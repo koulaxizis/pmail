@@ -15,6 +15,8 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
 ├── og-image.png           # 1200×630 social preview image
 ├── apple-touch-icon.png   # 180×180 home-screen icon for iOS
 ├── CNAME                  # custom domain for GitHub Pages (pmail.gr)
+├── .github/workflows/
+│   └── site-check.yml     # weekly live-site check (no AI model)
 ├── LICENSE                # MIT
 └── README.md
 ```
@@ -47,6 +49,10 @@ python3 -m http.server
 ## Deployment
 
 The site is served by GitHub Pages from the `main` branch; `CNAME` points it at `pmail.gr`. Pushing to `main` publishes it.
+
+## Site check
+
+`.github/workflows/site-check.yml` runs every Monday (and on demand from the Actions tab). It checks that `pmail.gr/` and `/el/` answer 200, that missing paths get the 404 page, that plain HTTP redirects to HTTPS, that the certificates of `pmail.gr` and `www.pmail.gr` are valid for at least 21 more days, that every outbound link on both pages answers, and that the latest GitHub Pages build succeeded. When something fails it opens one issue labelled `site-check` (or comments on the open one); when everything passes again it closes that issue.
 
 ## License
 
