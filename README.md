@@ -12,6 +12,9 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
 ├── el/index.html          # Greek page
 ├── 404.html               # "lost at sea" page, served by GitHub Pages for missing paths
 ├── style.css              # shared styles for all pages
+├── fonts/                 # self-hosted Nunito and M PLUS Rounded 1c (woff2 + OFL licences)
+├── robots.txt             # allows all, points to the sitemap
+├── sitemap.xml            # both language versions, with hreflang
 ├── og-image.png           # 1200×630 social preview image
 ├── apple-touch-icon.png   # 180×180 home-screen icon for iOS
 ├── CNAME                  # custom domain for GitHub Pages (pmail.gr)
@@ -25,18 +28,20 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
 
 `index.html` and `el/index.html` share the same layout; only the text differs. No JavaScript.
 
-- **`<head>`**: title, description, canonical URL, `hreflang` links between the two languages, Open Graph and Twitter card tags (using `og-image.png`), an inline SVG favicon (a pirate-flag envelope), the Apple touch icon and the fonts.
-- **Fonts**: Nunito from Google Fonts. Nunito has no Greek glyphs, so M PLUS Rounded 1c is loaded as a fallback and covers Greek text with a similar rounded look; the browser only downloads the subsets it needs.
+- **`<head>`**: title, description, canonical URL, `hreflang` links between the two languages, Open Graph and Twitter card tags (using `og-image.png`), an inline SVG favicon (a pirate-flag envelope), the Apple touch icon, a preload of the main font and JSON-LD structured data (`WebSite` with its author and the list of other projects).
+- **Fonts**: self-hosted in `fonts/`, so no request leaves pmail.gr. Nunito (variable, Latin subset, plus its italic) is the main font. Nunito has no Greek glyphs, so M PLUS Rounded 1c (Greek subset, weights 400/700/800) covers Greek text with a similar rounded look; `unicode-range` in `style.css` makes the browser download only the files a page needs. Both fonts are under the SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
 - **`style.css`**: all styling, driven by a few CSS variables in `:root` (`--bg`, `--fg`, `--muted`, `--accent`, `--accent-hover`). Dark theme, centered layout, a short fade-in that is disabled for users who prefer reduced motion.
 - **`<body>`**, top to bottom:
   1. `.lang-switch`: link to the other language (EN ⇄ ΕΛ), top right
   2. `h1.title`: the 🏴‍☠️ pmail heading
   3. `.subtitle`: the tagline
   4. intro paragraph
-  5. `<section>` with the "why", the list of other projects (`ul.projects`), the Ko-fi link (`.coffee`) and the sign-off (`.signoff`)
+  5. `<section>` with the "why", the list of other projects (`ul.projects`: each link with a one-line `.desc` under it), the Ko-fi link (`.coffee`) and the sign-off (`.signoff`)
   6. `.dots`: closing ornament
 
-When you change the text, change it in both `index.html` and `el/index.html`.
+When you change the text, change it in both `index.html` and `el/index.html`. The project list also appears in the JSON-LD block of both pages and, without descriptions, in `404.html`: keep the three in step.
+
+Links that open in a new tab carry a visually hidden «(opens in a new tab)» / «(ανοίγει σε νέα καρτέλα)» for screen readers (`.visually-hidden` in `style.css`).
 
 ## Running locally
 

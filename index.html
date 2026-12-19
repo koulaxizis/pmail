@@ -27,10 +27,37 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='20' width='52' height='38' rx='4' fill='%236d4aff'/%3E%3Cpath d='M10 24l22 17 22-17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='12' r='9' fill='%23fff'/%3E%3Ccircle cx='28.5' cy='10.5' r='2' fill='%23222'/%3E%3Ccircle cx='35.5' cy='10.5' r='2' fill='%23222'/%3E%3Cpath d='M26 16h12l-3 4h-6z' fill='%23222'/%3E%3Cpath d='M32 15v2' stroke='%23222' stroke-width='1.6'/%3E%3Crect x='32' y='1' width='2' height='7' fill='%23fff' transform='rotate(45 33 4)'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f0e11">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap">
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "pmail — Pirate Mail",
+  "url": "https://pmail.gr/",
+  "inLanguage": "en",
+  "description": "The email server of a true netizen. Hosted in the high seas of the internet.",
+  "author": {
+    "@type": "Person",
+    "name": "Christos Koulaxizis",
+    "url": "https://koulaxizis.gr",
+    "sameAs": ["https://ko-fi.com/koulaxizis", "https://github.com/koulaxizis"]
+  },
+  "hasPart": {
+    "@type": "ItemList",
+    "name": "Other projects",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "WebSite", "name": "koulaxizis.gr", "url": "https://koulaxizis.gr", "description": "Personal site" } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "WebSite", "name": "glarolykoi.net", "url": "https://glarolykoi.net", "description": "Independent publishing: books, magazines and music" } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "WebSite", "name": "useoros.online", "url": "https://useoros.online/", "description": "orOS, a private, encrypted, local-first workspace" } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "WebSite", "name": "noxpress.tech", "url": "https://noxpress.tech", "description": "Noxpress, plugins for WordPress and WooCommerce" } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "WebSite", "name": "nulljsfx.tech", "url": "https://nulljsfx.tech", "description": "NULL JSFX, audio plugins for REAPER" } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "WebSite", "name": "soffitta.site", "url": "https://soffitta.site", "description": "Soffitta, small everyday desktop utilities" } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "WebSite", "name": "waymarked.site", "url": "https://waymarked.site", "description": "Waymark, free tools for sound engineering, AV and conferences" } }
+    ]
+  }
+}
+</script>
 </head>
 <body>
 
@@ -51,14 +78,16 @@
     <p>There is not much to see here, but you can visit some other exciting projects:</p>
 
     <ul class="projects">
-      <li><a href="https://koulaxizis.gr" target="_blank" rel="noopener noreferrer">koulaxizis.gr</a></li>
-      <li><a href="https://glarolykoi.net" target="_blank" rel="noopener noreferrer">glarolykoi.net</a></li>
-      <li><a href="https://useoros.online/" target="_blank" rel="noopener noreferrer">useoros.online</a></li>
-      <li><a href="https://noxpress.tech" target="_blank" rel="noopener noreferrer">noxpress.tech</a></li>
-      <li><a href="https://nulljsfx.tech" target="_blank" rel="noopener noreferrer">nulljsfx.tech</a></li>
+      <li><a href="https://koulaxizis.gr" target="_blank" rel="noopener noreferrer">koulaxizis.gr<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">Personal site</span></li>
+      <li><a href="https://glarolykoi.net" target="_blank" rel="noopener noreferrer">glarolykoi.net<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">Independent publishing: books, magazines and music</span></li>
+      <li><a href="https://useoros.online/" target="_blank" rel="noopener noreferrer">useoros.online<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">orOS, a private, encrypted, local-first workspace</span></li>
+      <li><a href="https://noxpress.tech" target="_blank" rel="noopener noreferrer">noxpress.tech<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">Noxpress, plugins for WordPress and WooCommerce</span></li>
+      <li><a href="https://nulljsfx.tech" target="_blank" rel="noopener noreferrer">nulljsfx.tech<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">NULL JSFX, audio plugins for REAPER</span></li>
+      <li><a href="https://soffitta.site" target="_blank" rel="noopener noreferrer">soffitta.site<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">Soffitta, small everyday desktop utilities</span></li>
+      <li><a href="https://waymarked.site" target="_blank" rel="noopener noreferrer">waymarked.site<span class="visually-hidden"> (opens in a new tab)</span></a><span class="desc">Waymark, free tools for sound engineering, AV and conferences</span></li>
     </ul>
 
-    <p class="coffee">You can also buy me a coffee:<br><a href="https://ko-fi.com/koulaxizis" target="_blank" rel="noopener noreferrer">ko-fi.com/koulaxizis</a> ☕</p>
+    <p class="coffee">You can also buy me a coffee:<br><a href="https://ko-fi.com/koulaxizis" target="_blank" rel="noopener noreferrer">ko-fi.com/koulaxizis<span class="visually-hidden"> (opens in a new tab)</span></a> ☕</p>
 
     <p class="signoff">That's all for now!<br>See you around...</p>
   </section>
