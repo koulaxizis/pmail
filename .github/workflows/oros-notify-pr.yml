@@ -1,0 +1,49 @@
+# Sends a short notice to orOS when a pull request is ready for review:
+# opened as a normal (non-draft) PR, or a draft marked ready.
+# Uses pull_request_target so that the workflow always comes from main and a
+# pull request cannot change it; it checks out no code and runs nothing from
+# the pull request. The PR title is untrusted: it reaches the shell only
+# through env and goes into the JSON through jq.
+# The address comes only from the repo secret OROS_WEBHOOK_URL; without it the
+# job skips quietly. A failed call only warns and never fails the job.
+name: Notify orOS of pull requests
+
+on:
+  pull_request_target:
+    types: [opened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.event.action == 'ready_for_review' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Notify orOS
+        env:
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
+          ACTION: ${{ github.event.action }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          if [ -z "${OROS_WEBHOOK_URL:-}" ]; then
+            echo "OROS_WEBHOOK_URL is not set; skipping the orOS notice."
+            exit 0
+          fi
+          export LC_ALL=C.UTF-8
+          title=$(printf '%s' "$PR_TITLE" | tr -d '\000-\037')
+          title=${title:0:300}
+          if [ "$ACTION" = "ready_for_review" ]; then
+            text="[Pmail] Το pull request #${PR_NUMBER} σημειώθηκε έτοιμο για έλεγχο: «${title}». ${PR_URL}"
+          else
+            text="[Pmail] Νέο pull request #${PR_NUMBER} έτοιμο για έλεγχο: «${title}». ${PR_URL}"
+          fi
+          payload=$(jq -cn --arg text "$text" '{text: $text}')
+          status=$(printf '%s' "$payload" | curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
+            -X POST -H 'Content-Type: application/json' --data-binary @- "$OROS_WEBHOOK_URL" 2>/dev/null) || status=000
+          case "$status" in
+            2*) echo "orOS notified (HTTP $status).";;
+            *)  echo "::warning::The orOS notice was not delivered (HTTP $status).";;
+          esac

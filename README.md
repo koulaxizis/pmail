@@ -19,7 +19,8 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
 ├── apple-touch-icon.png   # 180×180 home-screen icon for iOS
 ├── CNAME                  # custom domain for GitHub Pages (pmail.gr)
 ├── .github/workflows/
-│   └── site-check.yml     # weekly live-site check (no AI model)
+│   ├── site-check.yml     # weekly live-site check (no AI model)
+│   └── oros-notify-pr.yml # tells orOS when a pull request is ready for review
 ├── LICENSE                # MIT
 └── README.md
 ```
@@ -63,6 +64,15 @@ The site is served by GitHub Pages from the `main` branch; `CNAME` points it at 
 ## Site check
 
 `.github/workflows/site-check.yml` runs every Monday (and on demand from the Actions tab). It checks that `pmail.gr/` and `/el/` answer 200, that missing paths get the 404 page, that plain HTTP redirects to HTTPS, that the certificates of `pmail.gr` and `www.pmail.gr` are valid for at least 21 more days, that every outbound link on both pages answers, and that the latest GitHub Pages build succeeded. When something fails it opens one issue labelled `site-check` (or comments on the open one); when everything passes again it closes that issue.
+
+## orOS notices
+
+Two events send a short notice in Greek, starting with `[Pmail] `, to orOS as a JSON `POST` (`{"text": "..."}`, with a link):
+
+1. the weekly site check finds a problem (a step in `site-check.yml`, with a link to the run);
+2. a pull request is opened ready for review, or a draft is marked ready (`oros-notify-pr.yml`; drafts send nothing).
+
+The address comes only from the repository secret `OROS_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Without it both steps skip quietly. A failed notice only leaves a warning in the run: it never changes the site check's result. `oros-notify-pr.yml` uses `pull_request_target` so that it always runs the version on `main`; it checks out no code, and the PR title reaches the shell only through `env` and the JSON only through `jq`.
 
 ## License
 
