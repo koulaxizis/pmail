@@ -1,9 +1,51 @@
 :root {
+  /* Dark appearance (default, and for visitors whose system is set to dark) */
+  color-scheme: dark light;
   --bg: #0f0e11;
   --fg: #e8e6e3;
+  --fg-strong: #ffffff;
   --muted: #9a96a0;
   --accent: #6d4aff;
   --accent-hover: #8b6bff;
+  --border: #2a2730;
+}
+
+/* Light appearance, for visitors whose system is set to light */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #faf8f5;
+    --fg: #1d1b21;
+    --fg-strong: #000000;
+    --muted: #5c5764;
+    --accent: #5a36f2;
+    --accent-hover: #5230e0;
+    --border: #d9d4de;
+  }
+}
+
+/* High contrast, for visitors who ask their system for more contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --fg-strong: #ffffff;
+    --muted: #e2dfe6;
+    --accent: #c4b2ff;
+    --accent-hover: #c4b2ff;
+    --border: #ffffff;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --fg-strong: #000000;
+    --muted: #26232b;
+    --accent: #3412b8;
+    --accent-hover: #3412b8;
+    --border: #000000;
+  }
 }
 
 /* ===== FONTS (self-hosted, SIL OFL 1.1, see fonts/) ===== */
@@ -108,7 +150,7 @@ main {
   letter-spacing: 0.08em;
   text-decoration: none;
   padding: 0.35rem 0.6rem;
-  border: 1px solid #2a2730;
+  border: 1px solid var(--border);
   border-radius: 999px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
@@ -197,7 +239,7 @@ ul.projects a:focus-visible {
 .coffee a:focus-visible,
 .home a:hover,
 .home a:focus-visible {
-  color: #fff;
+  color: var(--fg-strong);
 }
 
 .signoff {
@@ -211,6 +253,100 @@ ul.projects a:focus-visible {
   font-size: 1.25rem;
   letter-spacing: 0.6em;
   margin-top: 2.25rem;
+}
+
+/* ===== KEYBOARD FOCUS ===== */
+a:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ===== HIGH CONTRAST: links always underlined, thicker focus ring ===== */
+@media (prefers-contrast: more) {
+  ul.projects a,
+  .coffee a,
+  .home a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-bottom-color: transparent;
+  }
+
+  .lang-switch a {
+    color: var(--fg);
+  }
+
+  a:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Windows High Contrast and other forced-colour modes use the system colours */
+@media (forced-colors: active) {
+  ul.projects a,
+  .coffee a,
+  .home a {
+    text-decoration: underline;
+  }
+
+  .lang-switch a {
+    border-color: LinkText;
+  }
+
+  a:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* ===== PRINT: black on white, no animation, no language switch ===== */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --fg-strong: #000000;
+    --muted: #333333;
+    --accent: #000000;
+    --accent-hover: #000000;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  main {
+    max-width: none;
+    animation: none;
+    opacity: 1;
+  }
+
+  .lang-switch,
+  .dots {
+    display: none;
+  }
+
+  ul.projects {
+    gap: 0.5rem;
+  }
+
+  ul.projects li {
+    break-inside: avoid;
+  }
+
+  ul.projects a,
+  .coffee a,
+  .home a {
+    color: #000000;
+    border-bottom: none;
+    text-decoration: underline;
+  }
+
+  @page {
+    margin: 2cm;
+  }
 }
 
 /* text for screen readers only, e.g. "(opens in a new tab)" */
