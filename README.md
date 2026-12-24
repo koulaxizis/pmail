@@ -30,7 +30,12 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
 
 - **`<head>`**: title, description, canonical URL, `hreflang` links between the two languages, Open Graph and Twitter card tags (using `og-image.png`), an inline SVG favicon (a pirate-flag envelope), the Apple touch icon, a preload of the main font and JSON-LD structured data (`WebSite` with its author and the list of other projects).
 - **Fonts**: self-hosted in `fonts/`, so no request leaves pmail.gr. Nunito (variable, Latin subset, plus its italic) is the main font. Nunito has no Greek glyphs, so M PLUS Rounded 1c (Greek subset, weights 400/700/800) covers Greek text with a similar rounded look; `unicode-range` in `style.css` makes the browser download only the files a page needs. Both fonts are under the SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
-- **`style.css`**: all styling, driven by a few CSS variables in `:root` (`--bg`, `--fg`, `--muted`, `--accent`, `--accent-hover`). Dark theme, centered layout, a short fade-in that is disabled for users who prefer reduced motion.
+- **`style.css`**: all styling, driven by a few CSS variables in `:root` (`--bg`, `--fg`, `--fg-strong`, `--muted`, `--accent`, `--accent-hover`, `--border`). Centered layout, a short fade-in that is disabled for users who prefer reduced motion. The appearance follows the visitor's system setting, with no switch on the page:
+  - **dark** (default) and **light** (`prefers-color-scheme: light`), each with its own `theme-color` in the `<head>` of every page;
+  - **high contrast** (`prefers-contrast: more`): pure black/white backgrounds, stronger text colours, links always underlined, a thicker focus ring; forced-colour modes such as Windows High Contrast use the system colours (`forced-colors: active`);
+  - **print**: black on white, no animation, no language switch or closing dots, links underlined.
+
+  Every link shows a visible focus ring for keyboard users. When you change a colour, change it in all the blocks above and keep text at WCAG AA contrast (4.5:1) or better.
 - **`<body>`**, top to bottom:
   1. `.lang-switch`: link to the other language (EN ⇄ ΕΛ), top right
   2. `h1.title`: the 🏴‍☠️ pmail heading
