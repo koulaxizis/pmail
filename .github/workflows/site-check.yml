@@ -1,7 +1,8 @@
 # Weekly check of the live site pmail.gr, without any AI model.
 # Checks HTTPS, the 404 page, TLS certificate expiry (pmail.gr and www.pmail.gr),
 # the outbound links of both language versions, and the GitHub Pages build.
-# On failure it opens (or comments on) one issue labelled "site-check";
+# On failure it opens (or comments on) one issue labelled "site-check" and,
+# if the repo secret OROS_WEBHOOK_URL is set, sends a short notice to orOS;
 # when everything passes again it closes that issue. Nothing else is changed.
 name: Site check
 
@@ -88,6 +89,29 @@ jobs:
 
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
           echo "fail=$FAIL" >> "$GITHUB_OUTPUT"
+
+      # Best effort: a missing secret skips quietly, a failed call only warns.
+      # The step never fails the job, so the result above stays as it is.
+      - name: Notify orOS
+        if: steps.checks.outputs.fail == '1'
+        continue-on-error: true
+        env:
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "${OROS_WEBHOOK_URL:-}" ]; then
+            echo "OROS_WEBHOOK_URL is not set; skipping the orOS notice."
+            exit 0
+          fi
+          n=$(grep -c '^- ❌' report.md || true)
+          text="[Pmail] Ο εβδομαδιαίος έλεγχος του pmail.gr βρήκε πρόβλημα (αποτυχημένοι έλεγχοι: ${n:-?}). Λεπτομέρειες: ${RUN_URL}"
+          payload=$(jq -cn --arg text "$text" '{text: $text}')
+          status=$(printf '%s' "$payload" | curl -s -o /dev/null -w '%{http_code}' --max-time 15 \
+            -X POST -H 'Content-Type: application/json' --data-binary @- "$OROS_WEBHOOK_URL" 2>/dev/null) || status=000
+          case "$status" in
+            2*) echo "orOS notified (HTTP $status).";;
+            *)  echo "::warning::The orOS notice was not delivered (HTTP $status).";;
+          esac
 
       - name: Open or update the site-check issue
         if: steps.checks.outputs.fail == '1'
