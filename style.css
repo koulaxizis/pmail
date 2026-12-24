@@ -228,6 +228,7 @@ ul.projects a:focus-visible {
 }
 
 .coffee a,
+.updates a,
 .home a {
   color: var(--accent-hover);
   font-weight: 700;
@@ -237,6 +238,8 @@ ul.projects a:focus-visible {
 
 .coffee a:hover,
 .coffee a:focus-visible,
+.updates a:hover,
+.updates a:focus-visible,
 .home a:hover,
 .home a:focus-visible {
   color: var(--fg-strong);
@@ -266,6 +269,7 @@ a:focus-visible {
 @media (prefers-contrast: more) {
   ul.projects a,
   .coffee a,
+  .updates a,
   .home a {
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -285,6 +289,7 @@ a:focus-visible {
 @media (forced-colors: active) {
   ul.projects a,
   .coffee a,
+  .updates a,
   .home a {
     text-decoration: underline;
   }
@@ -338,6 +343,7 @@ a:focus-visible {
 
   ul.projects a,
   .coffee a,
+  .updates a,
   .home a {
     color: #000000;
     border-bottom: none;

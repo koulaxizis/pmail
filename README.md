@@ -42,7 +42,7 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
   2. `h1.title`: the 🏴‍☠️ pmail heading
   3. `.subtitle`: the tagline
   4. intro paragraph
-  5. `<section>` with the "why", the list of other projects (`ul.projects`: each link with a one-line `.desc` under it), the support link to koulaxizis.gr/support/ (`.coffee`) and the sign-off (`.signoff`)
+  5. `<section>` with the "why", the list of other projects (`ul.projects`: each link with a one-line `.desc` under it), the link to the news at koulaxizis.gr (`.updates`), the support link to koulaxizis.gr/support/ (`.coffee`) and the sign-off (`.signoff`)
   6. `.dots`: closing ornament
 
 When you change the text, change it in both `index.html` and `el/index.html`. The project list also appears in the JSON-LD block of both pages and, without descriptions, in `404.html`: keep the three in step.
