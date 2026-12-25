@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:kx="https://koulaxizis.gr/ns/updates">
+  <channel>
+    <title>pmail — Pirate Mail: News</title>
+    <link>https://pmail.gr/</link>
+    <description>News of the pmail.gr page: what changes for visitors. The Greek feed is at https://pmail.gr/el/feed.xml</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 25 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <atom:link href="https://pmail.gr/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://pmail.gr/og-image.png</url>
+      <title>pmail — Pirate Mail: News</title>
+      <link>https://pmail.gr/</link>
+    </image>
+    <item>
+      <title>pmail.gr: an RSS feed for the news of the page</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-12-25-rss-feed</guid>
+      <pubDate>Fri, 25 Dec 2026 18:00:00 +0000</pubDate>
+      <description>pmail now has its own RSS feed, in English and in Greek, for anyone who wants to know what changes on the page without opening it. Both versions of the page link to it, right under the updates link: https://pmail.gr/feed.xml</description>
+    </item>
+    <item>
+      <title>pmail.gr: light appearance, high contrast and clean printing</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-12-24-appearance</guid>
+      <pubDate>Thu, 24 Dec 2026 21:49:00 +0000</pubDate>
+      <description>The pmail page now follows your system setting: dark or light appearance, high contrast, and the Windows High Contrast colours. It prints cleanly, black on white, and it links to the latest updates of my projects: https://pmail.gr/</description>
+    </item>
+    <item>
+      <title>pmail.gr: Soffitta and Waymark join the list of projects</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-12-19-projects</guid>
+      <pubDate>Sat, 19 Dec 2026 21:19:00 +0000</pubDate>
+      <description>The list of other projects on pmail has grown: Soffitta, small free tools for Windows, Linux and macOS, and Waymark, free tools for sound engineering and conferences (in development). Every project now has a short description: https://pmail.gr/</description>
+    </item>
+    <item>
+      <title>pmail.gr: the page in Greek too</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-10-07-greek</guid>
+      <pubDate>Wed, 07 Oct 2026 20:36:00 +0000</pubDate>
+      <description>pmail, the email server of a true netizen, now has a Greek page too, with an EN/ΕΛ switch at the top and a 404 page in both languages. There is not much to see, but you will find a list of my other projects there: https://pmail.gr/</description>
+    </item>
+  </channel>
+</rss>
