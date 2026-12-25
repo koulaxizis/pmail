@@ -52,7 +52,7 @@ Links that open in a new tab carry a visually hidden «(opens in a new tab)» / 
 ## RSS feeds
 
 - `feed.xml` (English, linked from `/`) and `el/feed.xml` (Greek, linked from `/el/`): RSS 2.0, UTF-8, written by hand. Both pages also announce both feeds with `<link rel="alternate" type="application/rss+xml">` in the `<head>`.
-- The Greek feed is read by the koulaxizis.gr «Ενημερώσεις» collector (format: `tools/FEEDS.md` in the koulaxizis repo), so it follows those rules: only news a visitor notices (no CI, tests or internal changes), one item per day of changes, titles that read on their own, Greek text approved by Chris first.
+- The Greek feed is read by the koulaxizis.gr «Ενημερώσεις» collector (format: `tools/FEEDS.md` in the koulaxizis repo), so it follows those rules: only news a visitor notices (no CI, tests or internal changes), one item per day of changes, titles that read on their own, Greek text approved by Chris first. Every Greek item carries a `<kx:summary>` (namespace `https://koulaxizis.gr/ns/updates`): the entry for koulaxizis.gr, at most 280 characters with exactly one link, written to use that room. The English feed puts the same size of text in `<description>`. Before writing new Greek items, read Chris's corrections in orOS `Claude/Κοινό/shared/feeds/feeds-corrections.md`.
 - To add news, put a new `<item>` at the top of **both** feeds with the same date, and update `<lastBuildDate>`. Each item has `<title>`, `<link>`, a `<pubDate>` in RFC 822 (UTC) and a `<guid isPermaLink="false">` of the form `pmail.gr/<lang>/<date>-<slug>`. A guid is never changed or reused, or readers show the item again.
 
 ## Running locally

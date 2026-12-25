@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:kx="https://koulaxizis.gr/ns/updates">
   <channel>
     <title>pmail — Pirate Mail: Τα νέα</title>
     <link>https://pmail.gr/el/</link>
@@ -17,28 +17,32 @@
       <link>https://pmail.gr/el/</link>
       <guid isPermaLink="false">pmail.gr/el/2026-12-25-rss-feed</guid>
       <pubDate>Fri, 25 Dec 2026 18:00:00 +0000</pubDate>
-      <description>Τα νέα του pmail.gr έρχονται πλέον και ως RSS feed, στα ελληνικά (https://pmail.gr/el/feed.xml) και στα αγγλικά (https://pmail.gr/feed.xml). Οι δύο σελίδες έχουν σύνδεσμο προς αυτό.</description>
+      <description>Το pmail έχει πλέον δικό του RSS feed, στα ελληνικά και στα αγγλικά, για όποιον θέλει να μαθαίνει τι αλλάζει στη σελίδα χωρίς να την ανοίγει. Ο σύνδεσμος υπάρχει και στις δύο εκδόσεις της σελίδας, κάτω από τις Ενημερώσεις: https://pmail.gr/el/feed.xml</description>
+      <kx:summary>Το pmail έχει πλέον δικό του RSS feed, στα ελληνικά και στα αγγλικά, για όποιον θέλει να μαθαίνει τι αλλάζει στη σελίδα χωρίς να την ανοίγει. Ο σύνδεσμος υπάρχει και στις δύο εκδόσεις της σελίδας, κάτω από τις Ενημερώσεις: https://pmail.gr/el/feed.xml</kx:summary>
     </item>
     <item>
       <title>pmail.gr: φωτεινή εμφάνιση, υψηλή αντίθεση και καθαρή εκτύπωση</title>
       <link>https://pmail.gr/el/</link>
       <guid isPermaLink="false">pmail.gr/el/2026-12-24-appearance</guid>
       <pubDate>Thu, 24 Dec 2026 21:49:00 +0000</pubDate>
-      <description>Η σελίδα ακολουθεί τη ρύθμιση του συστήματός σου: σκούρα ή φωτεινή, υψηλή αντίθεση και τα χρώματα της υψηλής αντίθεσης των Windows. Τυπώνεται μαύρη σε λευκό. Ένας νέος σύνδεσμος οδηγεί στις Τελευταίες Ενημερώσεις του koulaxizis.gr.</description>
+      <description>Η σελίδα του pmail ακολουθεί πλέον τη ρύθμιση του συστήματός σου: σκούρα ή φωτεινή εμφάνιση, υψηλή αντίθεση και τα χρώματα υψηλής αντίθεσης των Windows. Τυπώνεται καθαρά, μαύρο σε λευκό, και έχει σύνδεσμο προς τις Τελευταίες Ενημερώσεις μου: https://pmail.gr/el/</description>
+      <kx:summary>Η σελίδα του pmail ακολουθεί πλέον τη ρύθμιση του συστήματός σου: σκούρα ή φωτεινή εμφάνιση, υψηλή αντίθεση και τα χρώματα υψηλής αντίθεσης των Windows. Τυπώνεται καθαρά, μαύρο σε λευκό, και έχει σύνδεσμο προς τις Τελευταίες Ενημερώσεις μου: https://pmail.gr/el/</kx:summary>
     </item>
     <item>
       <title>pmail.gr: το Soffitta και το Waymark στη λίστα των project</title>
       <link>https://pmail.gr/el/</link>
       <guid isPermaLink="false">pmail.gr/el/2026-12-19-projects</guid>
       <pubDate>Sat, 19 Dec 2026 21:19:00 +0000</pubDate>
-      <description>Η λίστα με τα άλλα project περιλαμβάνει πλέον το Soffitta (soffitta.site) και το Waymark (waymarked.site), και κάθε project έχει μια σύντομη περιγραφή.</description>
+      <description>Η λίστα με τα άλλα project στο pmail μεγάλωσε: μπήκαν το Soffitta, μικρά δωρεάν εργαλεία για Windows, Linux και macOS, και το Waymark, δωρεάν εργαλεία για ηχοληψία και συνέδρια (σε ανάπτυξη). Κάθε project έχει πλέον μια σύντομη περιγραφή: https://pmail.gr/el/</description>
+      <kx:summary>Η λίστα με τα άλλα project στο pmail μεγάλωσε: μπήκαν το Soffitta, μικρά δωρεάν εργαλεία για Windows, Linux και macOS, και το Waymark, δωρεάν εργαλεία για ηχοληψία και συνέδρια (σε ανάπτυξη). Κάθε project έχει πλέον μια σύντομη περιγραφή: https://pmail.gr/el/</kx:summary>
     </item>
     <item>
       <title>pmail.gr: η σελίδα και στα ελληνικά</title>
       <link>https://pmail.gr/el/</link>
       <guid isPermaLink="false">pmail.gr/el/2026-10-07-greek</guid>
       <pubDate>Wed, 07 Oct 2026 20:36:00 +0000</pubDate>
-      <description>Το pmail.gr έχει ελληνική έκδοση στο https://pmail.gr/el/, με διακόπτη EN/ΕΛ στην κορυφή της σελίδας, και σελίδα 404 και στις δύο γλώσσες.</description>
+      <description>Το pmail, ο email server ενός αληθινού netizen, έχει πλέον και ελληνική σελίδα, με διακόπτη EN/ΕΛ στην κορυφή και σελίδα 404 και στις δύο γλώσσες. Δεν έχει πολλά να δεις, αλλά θα βρεις εκεί μια λίστα με άλλα project μου: https://pmail.gr/el/</description>
+      <kx:summary>Το pmail, ο email server ενός αληθινού netizen, έχει πλέον και ελληνική σελίδα, με διακόπτη EN/ΕΛ στην κορυφή και σελίδα 404 και στις δύο γλώσσες. Δεν έχει πολλά να δεις, αλλά θα βρεις εκεί μια λίστα με άλλα project μου: https://pmail.gr/el/</kx:summary>
     </item>
   </channel>
 </rss>
