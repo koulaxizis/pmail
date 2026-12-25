@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>pmail — Pirate Mail: Τα νέα</title>
+    <link>https://pmail.gr/el/</link>
+    <description>Τα νέα της σελίδας pmail.gr: ό,τι αλλάζει για όσους την επισκέπτονται. Το αγγλικό feed είναι στο https://pmail.gr/feed.xml</description>
+    <language>el</language>
+    <lastBuildDate>Fri, 25 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <atom:link href="https://pmail.gr/el/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://pmail.gr/og-image.png</url>
+      <title>pmail — Pirate Mail: Τα νέα</title>
+      <link>https://pmail.gr/el/</link>
+    </image>
+    <item>
+      <title>pmail.gr: RSS feed με τα νέα της σελίδας</title>
+      <link>https://pmail.gr/el/</link>
+      <guid isPermaLink="false">pmail.gr/el/2026-12-25-rss-feed</guid>
+      <pubDate>Fri, 25 Dec 2026 18:00:00 +0000</pubDate>
+      <description>Τα νέα του pmail.gr έρχονται πλέον και ως RSS feed, στα ελληνικά (https://pmail.gr/el/feed.xml) και στα αγγλικά (https://pmail.gr/feed.xml). Οι δύο σελίδες έχουν σύνδεσμο προς αυτό.</description>
+    </item>
+    <item>
+      <title>pmail.gr: φωτεινή εμφάνιση, υψηλή αντίθεση και καθαρή εκτύπωση</title>
+      <link>https://pmail.gr/el/</link>
+      <guid isPermaLink="false">pmail.gr/el/2026-12-24-appearance</guid>
+      <pubDate>Thu, 24 Dec 2026 21:49:00 +0000</pubDate>
+      <description>Η σελίδα ακολουθεί τη ρύθμιση του συστήματός σου: σκούρα ή φωτεινή, υψηλή αντίθεση και τα χρώματα της υψηλής αντίθεσης των Windows. Τυπώνεται μαύρη σε λευκό. Ένας νέος σύνδεσμος οδηγεί στις Τελευταίες Ενημερώσεις του koulaxizis.gr.</description>
+    </item>
+    <item>
+      <title>pmail.gr: το Soffitta και το Waymark στη λίστα των project</title>
+      <link>https://pmail.gr/el/</link>
+      <guid isPermaLink="false">pmail.gr/el/2026-12-19-projects</guid>
+      <pubDate>Sat, 19 Dec 2026 21:19:00 +0000</pubDate>
+      <description>Η λίστα με τα άλλα project περιλαμβάνει πλέον το Soffitta (soffitta.site) και το Waymark (waymarked.site), και κάθε project έχει μια σύντομη περιγραφή.</description>
+    </item>
+    <item>
+      <title>pmail.gr: η σελίδα και στα ελληνικά</title>
+      <link>https://pmail.gr/el/</link>
+      <guid isPermaLink="false">pmail.gr/el/2026-10-07-greek</guid>
+      <pubDate>Wed, 07 Oct 2026 20:36:00 +0000</pubDate>
+      <description>Το pmail.gr έχει ελληνική έκδοση στο https://pmail.gr/el/, με διακόπτη EN/ΕΛ στην κορυφή της σελίδας, και σελίδα 404 και στις δύο γλώσσες.</description>
+    </item>
+  </channel>
+</rss>

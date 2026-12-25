@@ -1,5 +1,5 @@
 # Weekly check of the live site pmail.gr, without any AI model.
-# Checks HTTPS, the 404 page, TLS certificate expiry (pmail.gr and www.pmail.gr),
+# Checks HTTPS (pages and both RSS feeds), the 404 page, TLS certificate expiry (pmail.gr and www.pmail.gr),
 # the outbound links of both language versions, and the GitHub Pages build.
 # On failure it opens (or comments on) one issue labelled "site-check" and,
 # if the repo secret OROS_WEBHOOK_URL is set, sends a short notice to orOS;
@@ -44,7 +44,7 @@ jobs:
           code() { curl -s -o /dev/null -L --max-time 30 -A "$UA" -w '%{http_code}' "$1" || true; }
 
           echo "### Pages" >> "$REPORT"
-          for path in / /el/; do
+          for path in / /el/ /feed.xml /el/feed.xml; do
             c=$(code "https://$HOST$path")
             [ "$c" = "200" ] && ok "https://$HOST$path → $c" || bad "https://$HOST$path → $c (expected 200)"
           done

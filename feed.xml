@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>pmail — Pirate Mail: News</title>
+    <link>https://pmail.gr/</link>
+    <description>News of the pmail.gr page: what changes for visitors. The Greek feed is at https://pmail.gr/el/feed.xml</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 25 Dec 2026 18:00:00 +0000</lastBuildDate>
+    <atom:link href="https://pmail.gr/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://pmail.gr/og-image.png</url>
+      <title>pmail — Pirate Mail: News</title>
+      <link>https://pmail.gr/</link>
+    </image>
+    <item>
+      <title>pmail.gr: an RSS feed for the news of the page</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-12-25-rss-feed</guid>
+      <pubDate>Fri, 25 Dec 2026 18:00:00 +0000</pubDate>
+      <description>The news of pmail.gr now comes as an RSS feed, in English (https://pmail.gr/feed.xml) and in Greek (https://pmail.gr/el/feed.xml). Both pages link to it.</description>
+    </item>
+    <item>
+      <title>pmail.gr: light appearance, high contrast and clean printing</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-12-24-appearance</guid>
+      <pubDate>Thu, 24 Dec 2026 21:49:00 +0000</pubDate>
+      <description>The page follows your system setting: dark or light, high contrast, and Windows High Contrast colours. It prints black on white. A new link leads to the latest updates on koulaxizis.gr.</description>
+    </item>
+    <item>
+      <title>pmail.gr: Soffitta and Waymark join the list of projects</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-12-19-projects</guid>
+      <pubDate>Sat, 19 Dec 2026 21:19:00 +0000</pubDate>
+      <description>The list of other projects now includes Soffitta (soffitta.site) and Waymark (waymarked.site), and every project has a one-line description.</description>
+    </item>
+    <item>
+      <title>pmail.gr: the page in Greek too</title>
+      <link>https://pmail.gr/</link>
+      <guid isPermaLink="false">pmail.gr/en/2026-10-07-greek</guid>
+      <pubDate>Wed, 07 Oct 2026 20:36:00 +0000</pubDate>
+      <description>pmail.gr has a Greek version at https://pmail.gr/el/, with an EN/ΕΛ switch at the top of the page, and a 404 page in both languages.</description>
+    </item>
+  </channel>
+</rss>

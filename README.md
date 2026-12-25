@@ -42,12 +42,18 @@ This repository holds the landing page of [pmail.gr](https://pmail.gr), the emai
   2. `h1.title`: the 🏴‍☠️ pmail heading
   3. `.subtitle`: the tagline
   4. intro paragraph
-  5. `<section>` with the "why", the list of other projects (`ul.projects`: each link with a one-line `.desc` under it), the link to the news at koulaxizis.gr (`.updates`), the support link to koulaxizis.gr/support/ (`.coffee`) and the sign-off (`.signoff`)
+  5. `<section>` with the "why", the list of other projects (`ul.projects`: each link with a one-line `.desc` under it), the link to the news at koulaxizis.gr (`.updates`), the link to this page's own RSS feed (`.updates.feed`), the support link to koulaxizis.gr/support/ (`.coffee`) and the sign-off (`.signoff`)
   6. `.dots`: closing ornament
 
 When you change the text, change it in both `index.html` and `el/index.html`. The project list also appears in the JSON-LD block of both pages and, without descriptions, in `404.html`: keep the three in step.
 
 Links that open in a new tab carry a visually hidden «(opens in a new tab)» / «(ανοίγει σε νέα καρτέλα)» for screen readers (`.visually-hidden` in `style.css`).
+
+## RSS feeds
+
+- `feed.xml` (English, linked from `/`) and `el/feed.xml` (Greek, linked from `/el/`): RSS 2.0, UTF-8, written by hand. Both pages also announce both feeds with `<link rel="alternate" type="application/rss+xml">` in the `<head>`.
+- The Greek feed is read by the koulaxizis.gr «Ενημερώσεις» collector (format: `tools/FEEDS.md` in the koulaxizis repo), so it follows those rules: only news a visitor notices (no CI, tests or internal changes), one item per day of changes, titles that read on their own, Greek text approved by Chris first.
+- To add news, put a new `<item>` at the top of **both** feeds with the same date, and update `<lastBuildDate>`. Each item has `<title>`, `<link>`, a `<pubDate>` in RFC 822 (UTC) and a `<guid isPermaLink="false">` of the form `pmail.gr/<lang>/<date>-<slug>`. A guid is never changed or reused, or readers show the item again.
 
 ## Running locally
 
@@ -63,7 +69,7 @@ The site is served by GitHub Pages from the `main` branch; `CNAME` points it at 
 
 ## Site check
 
-`.github/workflows/site-check.yml` runs every Monday (and on demand from the Actions tab). It checks that `pmail.gr/` and `/el/` answer 200, that missing paths get the 404 page, that plain HTTP redirects to HTTPS, that the certificates of `pmail.gr` and `www.pmail.gr` are valid for at least 21 more days, that every outbound link on both pages answers, and that the latest GitHub Pages build succeeded. When something fails it opens one issue labelled `site-check` (or comments on the open one); when everything passes again it closes that issue.
+`.github/workflows/site-check.yml` runs every Monday (and on demand from the Actions tab). It checks that `pmail.gr/`, `/el/` and the two feeds `/feed.xml` and `/el/feed.xml` answer 200, that missing paths get the 404 page, that plain HTTP redirects to HTTPS, that the certificates of `pmail.gr` and `www.pmail.gr` are valid for at least 21 more days, that every outbound link on both pages answers, and that the latest GitHub Pages build succeeded. When something fails it opens one issue labelled `site-check` (or comments on the open one); when everything passes again it closes that issue.
 
 ## orOS notices
 
