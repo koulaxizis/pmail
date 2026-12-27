@@ -1,22 +1,27 @@
 # Sends a short notice to orOS when a pull request is ready for review:
 # opened as a normal (non-draft) PR, or a draft marked ready.
-# Uses pull_request_target so that the workflow always comes from main and a
-# pull request cannot change it; it checks out no code and runs nothing from
-# the pull request. The PR title is untrusted: it reaches the shell only
-# through env and goes into the JSON through jq.
+# Uses pull_request, not pull_request_target: since 2 December 2026 GitHub
+# blocks pull_request_target in public repositories by default, and runs end
+# in startup_failure with no jobs. It checks out no code and runs nothing from
+# the pull request. It runs only for branches of this repository (only people
+# with write access can push them); pull requests from forks are skipped, and
+# GitHub gives them no secrets anyway. The PR title is untrusted: it reaches
+# the shell only through env and goes into the JSON through jq.
 # The address comes only from the repo secret OROS_WEBHOOK_URL; without it the
 # job skips quietly. A failed call only warns and never fails the job.
 name: Notify orOS of pull requests
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, ready_for_review]
 
 permissions: {}
 
 jobs:
   notify:
-    if: github.event.action == 'ready_for_review' || github.event.pull_request.draft == false
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action == 'ready_for_review' || github.event.pull_request.draft == false)
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

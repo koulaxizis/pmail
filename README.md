@@ -78,7 +78,7 @@ Two events send a short notice in Greek, starting with `[Pmail] `, to orOS as a 
 1. the weekly site check finds a problem (a step in `site-check.yml`, with a link to the run);
 2. a pull request is opened ready for review, or a draft is marked ready (`oros-notify-pr.yml`; drafts send nothing).
 
-The address comes only from the repository secret `OROS_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Without it both steps skip quietly. A failed notice only leaves a warning in the run: it never changes the site check's result. `oros-notify-pr.yml` uses `pull_request_target` so that it always runs the version on `main`; it checks out no code, and the PR title reaches the shell only through `env` and the JSON only through `jq`.
+The address comes only from the repository secret `OROS_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Without it both steps skip quietly. A failed notice only leaves a warning in the run: it never changes the site check's result. `oros-notify-pr.yml` uses `pull_request` (GitHub blocks `pull_request_target` in public repositories since 2 December 2026) and runs only for branches of this repository, so pull requests from forks are skipped; it checks out no code, and the PR title reaches the shell only through `env` and the JSON only through `jq`.
 
 ## License
 
